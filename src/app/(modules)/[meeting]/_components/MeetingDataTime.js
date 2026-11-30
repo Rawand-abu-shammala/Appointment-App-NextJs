@@ -45,12 +45,6 @@ function MeetingDataTime({ eventInfo, meetingInfo }) {
             </p>
           </div>
 
-          {/* Second repeated name block (يمكنك حذفه إن لم يكن ضروريًا) */}
-          <div className="mt-5">
-            <h2 className="font-bold text-[28px]">{meetingInfo?.meetingName}</h2>
-            <p className="text-gray-600 ml-[2px]"></p>
-          </div>
-
           {/* Duration */}
           <div className="mt-5">
             <div className="flex items-start gap-2">

@@ -1,12 +1,12 @@
 "use client"
-import { useEffect, useState } from "react"
+import { useMemo, useState } from "react"
 import { doc, getFirestore, setDoc } from "firebase/firestore"
 import { useKindeBrowserClient } from "@kinde-oss/kinde-auth-nextjs"
 import { app } from "@/lib/confing/FirebaseConfing" 
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 
-export function useMeetingFormLogic({ setFormValue }) {
+export function useMeetingFormLogic() {
   const [program, setProgram] = useState()
   const [meetingName, setMeeting] = useState()
   const [duration, setDuration] = useState(30)
@@ -17,17 +17,13 @@ export function useMeetingFormLogic({ setFormValue }) {
   const db = getFirestore(app)
   const { user } = useKindeBrowserClient()
 
-  useEffect(() => {
-    if (typeof setFormValue === "function") {
-      setFormValue({
-        program,
-        meetingName,
-        duration,
-        programsURL,
-        date,
-      })
-    }
-  }, [program, meetingName, duration, programsURL, date, setFormValue])
+  const formValue = useMemo(() => ({
+    program,
+    meetingName,
+    duration,
+    programsURL,
+    date,
+  }), [program, meetingName, duration, programsURL, date])
 
   const buildDocData = () => {
     const raw = {
@@ -67,6 +63,7 @@ export function useMeetingFormLogic({ setFormValue }) {
     setProgramsURL,
     date,
     setDate,
+    formValue,
     onCreateMeeting,
   }
 }
