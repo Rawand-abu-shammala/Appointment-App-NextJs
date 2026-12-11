@@ -31,7 +31,7 @@ function MeetingDataTime({ eventInfo, meetingInfo }) {
 
   return (
     <div className='p-7 shadow-md   m-5 border-t-cyan-800 mx-10 md:mx-26 lg:mx-55 mt-20 ' >
-      <Image width={150} height={150} src="/logo.png"/>
+      <Image width={150} height={150} src="/logo.png" alt="Logo"/>
 
       <div className='grid grid-cols-1 md:grid-cols-3'>
 

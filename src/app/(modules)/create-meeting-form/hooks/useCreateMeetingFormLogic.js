@@ -1,7 +1,8 @@
 "use client"
 import { useState } from "react"
 import { setDoc, getFirestore, doc } from "firebase/firestore"
-import { app } from "@/app/(modules)/dashboard/confing/FirebaseConfing"
+// import { app } from "@/app/(modules)/dashboard/confing/FirebaseConfing"
+import { app } from "@/lib/confing/FirebaseConfing"
 import { useKindeBrowserClient } from "@kinde-oss/kinde-auth-nextjs"
 import { useRouter } from "next/navigation"
 

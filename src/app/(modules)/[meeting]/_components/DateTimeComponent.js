@@ -23,9 +23,21 @@ function DateTimeComponent({date,handleDate,timeSlotes,enabletimeSlotes,setSelec
               </div>
 
               <div className=' h-72 flex flex-col p-4 overflow-auto gap-4 w-full '>
-                {timeSlotes?.map((item)=>(
-                 <Button  onClick={()=> setSelectedTime(item)} disabled={!enabletimeSlotes} variant="outline" className= {`border-[#039b95] ${item==selectedTime&& "bg-[#039b95]"}`} >{item}</Button>
-                ))}
+              
+{timeSlotes?.map((item) => (
+  <Button
+    key={item}
+    onClick={() => setSelectedTime(item)}
+    disabled={!enabletimeSlotes}
+    variant="outline"
+    className={`border-[#039b95] ${
+      item === selectedTime ? "bg-[#039b95]" : ""
+    }`}
+  >
+    {item}
+  </Button>
+))}
+
               </div>
           </div>
     </div>
