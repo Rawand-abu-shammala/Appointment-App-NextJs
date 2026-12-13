@@ -2,22 +2,39 @@
 import React from "react";
 import useAvailability from "../../hooks/useAvailability";
 
-export default function AvailabilityView() {
+export default function AvailabilityView({ summary = false }) {
   const { loading, error, availability } = useAvailability();
 
-  if (loading) return <div>Loading availability...</div>;
-  if (error) return <div style={{ color: "red" }}>{error}</div>;
+  if (loading) return <div className="mt-4 text-sm text-slate-400">Loading...</div>;
+  if (error) return <div className="mt-4 text-sm text-red-600">Could not load availability</div>;
 
   if (!availability || availability.length === 0) {
-    return <div>No availability set.</div>;
+    return (
+      <div className={summary ? "mt-3" : "rounded-lg border border-dashed border-slate-200 py-8 text-center"}>
+        {summary ? (
+          <p className="text-2xl font-bold text-slate-950">Not set</p>
+        ) : (
+          <p className="text-sm text-slate-500">No availability set yet.</p>
+        )}
+      </div>
+    );
+  }
+
+  if (summary) {
+    return (
+      <div className="mt-3">
+        <p className="text-2xl font-bold text-slate-950">{availability.length}</p>
+        <p className="text-xs text-slate-500">available periods</p>
+      </div>
+    );
   }
 
   return (
-    <div>
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {availability.map(item => (
-        <div key={item.id} style={{ padding: 8, borderBottom: "1px solid #f0f0f0" }}>
-          <div><strong>{item.date}</strong></div>
-          <div style={{ fontSize: 13, color: "#555" }}>{item.notes || "—"}</div>
+        <div key={item.id} className="rounded-lg border border-slate-200 p-4">
+          <p className="font-semibold text-slate-900">{item.date || "Availability"}</p>
+          <p className="mt-1 text-sm text-slate-500">{item.notes || item.time || "Available"}</p>
         </div>
       ))}
     </div>

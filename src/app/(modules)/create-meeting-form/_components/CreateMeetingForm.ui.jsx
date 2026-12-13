@@ -1,4 +1,3 @@
-// "use client";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
