@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { getUpcomingMeetings } from "./services/meetingService";
+import { getUpcomingMeetings } from "../services/meetingService";
 
 export default function useUpcoming() {
   const [upcoming, setUpcoming] = useState(null);

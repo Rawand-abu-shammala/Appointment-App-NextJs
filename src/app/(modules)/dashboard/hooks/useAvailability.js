@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { getAvailability } from "./services/availabilityService";
+import { getAvailability } from "../services/availabilityService";
 
 export default function useAvailability() {
   const [availability, setAvailability] = useState(null);

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { getMeetings } from "./services/meetingService";
+import { getMeetings } from "../services/meetingService";
 
 export default function useMeetings() {
   const [meetings, setMeetings] = useState(null);
