@@ -6,7 +6,7 @@ import { Clock } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Calendar as CalendarComponent } from "@/components/ui/calendar"
 
-export default function PreviewMeetingUI({ formValue, timeSlotes, onDateChange }) {
+export default function PreviewMeetingUI({ formValue, timeSlotes, onDateChange, onTimeChange }) {
   return (
     <div className="p-7 bg-white">
       <div className="flex gap-6 items-start">
@@ -28,12 +28,18 @@ export default function PreviewMeetingUI({ formValue, timeSlotes, onDateChange }
           </div>
 
           <div className="text-sm text-slate-500">Date</div>
-          <div className="mt-1 text-slate-700">{formValue?.date ? new Date(formValue.date).toLocaleDateString() : "No date selected"}</div>
+          <div className="mt-1 text-slate-700">
+          {formValue?.date
+          ? new Intl.DateTimeFormat("en-GB").format(formValue.date)
+          : "No date selected"}
+          </div>
+          <div className="mt-3 text-sm text-slate-500">Time</div>
+          <div className="mt-1 text-slate-700">{formValue?.selectedTime ?? "No time selected"}</div>
         </div>
 
         <div className="flex-1 flex gap-6 min-w-0">
           <div className="w-[360px] max-w-[40%] min-w-[260px] border rounded-md p-3 overflow-auto">
-            <CalendarComponent numberOfMonths={1} selected={formValue?.date} onSelect={onDateChange} />
+            <CalendarComponent mode="single" numberOfMonths={1} selected={formValue?.date} onSelect={onDateChange} />
           </div>
 
           <div className="flex-1 border rounded-md p-4 h-[420px] overflow-auto">
@@ -42,7 +48,7 @@ export default function PreviewMeetingUI({ formValue, timeSlotes, onDateChange }
             {timeSlotes && timeSlotes.length > 0 ? (
               <div className="flex flex-col gap-3">
                 {timeSlotes.map((slot, idx) => (
-                  <Button key={idx} variant="outline" className="justify-start px-3 py-2">
+                  <Button key={idx} type="button" variant="outline" onClick={() => onTimeChange(slot)} aria-pressed={formValue?.selectedTime === slot} className={`justify-start px-3 py-2 ${formValue?.selectedTime === slot ? "bg-primary text-primary-foreground" : ""}`}>
                     {slot}
                   </Button>
                 ))}

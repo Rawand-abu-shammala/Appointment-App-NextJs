@@ -24,8 +24,13 @@ export function usePreviewMeetingLogic({ formValue }) {
     return slots
   }, [formValue?.duration])
 
+  const onTimeChange = (time) => {
+    if (timeSlotes?.includes(time)) formValue?.setSelectedTime?.(time)
+  }
+
   return {
     formValue,
     timeSlotes,
+    onTimeChange,
   }
 }

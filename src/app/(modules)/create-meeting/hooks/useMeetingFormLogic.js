@@ -12,6 +12,7 @@ export function useMeetingFormLogic() {
   const [duration, setDuration] = useState(30)
   const [programsURL, setProgramsURL] = useState()
   const [date, setDate] = useState()
+  const [selectedTime, setSelectedTime] = useState()
 
   const router = useRouter()
   const db = getFirestore(app)
@@ -23,12 +24,24 @@ export function useMeetingFormLogic() {
     duration,
     programsURL,
     date,
-  }), [program, meetingName, duration, programsURL, date])
+    selectedTime,
+  }), [program, meetingName, duration, programsURL, date, selectedTime])
+
+  const onDateChange = (selectedDate) => {
+    setDate(selectedDate)
+    setSelectedTime(undefined)
+  }
+
+  const onDurationChange = (nextDuration) => {
+    setDuration(nextDuration)
+    setSelectedTime(undefined)
+  }
 
   const buildDocData = () => {
     const raw = {
       id: new Date().getTime().toString(),
       date: date ?? new Date().toISOString(),
+      selectedTime,
       program,
       meetingName,
       duration,
@@ -58,11 +71,13 @@ export function useMeetingFormLogic() {
     meetingName,
     setMeeting,
     duration,
-    setDuration,
+    setDuration: onDurationChange,
     programsURL,
     setProgramsURL,
     date,
     setDate,
+    onDateChange,
+    setSelectedTime,
     formValue,
     onCreateMeeting,
   }

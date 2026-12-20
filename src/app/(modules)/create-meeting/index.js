@@ -1,7 +1,7 @@
 "use client"
 import React from "react"
-import MeetingFormUI from "./_components/MeetingForm.ui"
-import PreviewMeetingUI from "./_components/PreviewMeeting.ui"
+import MeetingFormUI from "./_components/MeetingFormUI"
+import PreviewMeetingUI from "./_components/PreviewMeetingUI"
 import { useMeetingFormLogic } from "./hooks/useMeetingFormLogic"
 import { usePreviewMeetingLogic } from "./hooks/usePreviewMeetingLogic"
 
@@ -16,7 +16,7 @@ export default function CreateMeeting() {
       </div>
 
       <div className="col-span-2">
-        <PreviewMeetingUI {...preview} onDateChange={meeting.setDate} />
+        <PreviewMeetingUI {...preview} onDateChange={meeting.onDateChange} onTimeChange={meeting.setSelectedTime} />
       </div>
     </div>
   )
