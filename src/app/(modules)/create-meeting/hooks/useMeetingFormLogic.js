@@ -58,7 +58,7 @@ export function useMeetingFormLogic() {
       const data = buildDocData()
       await setDoc(doc(db, "Event", idd), data)
       toast.success("New meeting added")
-      router.push("/dashboard/meeting-list")
+      router.push("/dashboard#meetings")
     } catch (err) {
       console.error("create meeting error:", err)
       toast.error("Failed to create meeting")

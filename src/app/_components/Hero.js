@@ -1,9 +1,10 @@
 "use client";
 import React, { useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { RegisterLink } from "@kinde-oss/kinde-auth-nextjs/components";
 import { useKindeBrowserClient } from "@kinde-oss/kinde-auth-nextjs";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 function Hero() {
   const { user } = useKindeBrowserClient();
   const router = useRouter();
@@ -26,18 +27,18 @@ function Hero() {
         </h1>
 
         <div className="mt-5 p-5">
-          <Button className="bg-[#039C96] mr-3 cursor-pointer">
+          <Button onClick={() => toast.info("Google sign-up is unavailable here.")} className="bg-[#039C96] mr-3 cursor-pointer">
             Sing Up With Google
           </Button>
-          <Button className="bg-[#FEBF2F] cursor-pointer">
+          <Button onClick={() => toast.info("Facebook sign-up is unavailable here.")} className="bg-[#FEBF2F] cursor-pointer">
             Sing Up With Facebook
           </Button>
         </div>
         <hr className="text-slate-300" />
         <h2>
-          <Link href="" className="text-primary">
+          <RegisterLink className="text-primary">
             Sign Up With Email
-          </Link>{" "}
+          </RegisterLink>{" "}
         </h2>
       </div>
     </div>
