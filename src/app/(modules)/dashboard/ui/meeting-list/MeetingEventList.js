@@ -31,18 +31,25 @@ export default function MeetingEventList({ summary = false }) {
 
   return (
     <div className="divide-y divide-slate-100">
-      {meetings.map(m => (
-        <div key={m.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E7F6F5] text-xs font-bold text-[#087E7A]">
-            {(m.title || "M").slice(0, 2).toUpperCase()}
+      {meetings.map((meeting) => {
+        const meetingTitle = meeting.title || meeting.meetingName || "Meeting";
+        const meetingInitials = (meeting.title || "M").slice(0, 2).toUpperCase();
+        const meetingDate = meeting.date || "Date not set";
+        const meetingTime = meeting.time ? ` • ${meeting.time}` : "";
+
+        return (
+          <div key={meeting.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E7F6F5] text-xs font-bold text-[#087E7A]">
+              {meetingInitials}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-semibold text-slate-900">{meetingTitle}</p>
+              <p className="mt-0.5 text-xs text-slate-500">{meetingDate}{meetingTime}</p>
+            </div>
+            {meeting.location && <p className="hidden text-xs text-slate-500 md:block">{meeting.location}</p>}
           </div>
-          <div className="min-w-0 flex-1">
-            <p className="truncate font-semibold text-slate-900">{m.title || m.meetingName || "Meeting"}</p>
-            <p className="mt-0.5 text-xs text-slate-500">{m.date || "Date not set"}{m.time ? ` • ${m.time}` : ""}</p>
-          </div>
-          {m.location && <p className="hidden text-xs text-slate-500 md:block">{m.location}</p>}
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

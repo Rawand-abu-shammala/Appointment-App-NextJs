@@ -31,12 +31,17 @@ export default function AvailabilityView({ summary = false }) {
 
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {availability.map(item => (
-        <div key={item.id} className="rounded-lg border border-slate-200 p-4">
-          <p className="font-semibold text-slate-900">{item.date || "Availability"}</p>
-          <p className="mt-1 text-sm text-slate-500">{item.notes || item.time || "Available"}</p>
-        </div>
-      ))}
+      {availability.map((item) => {
+        const availabilityDate = item.date || "Availability";
+        const availabilityDetails = item.notes || item.time || "Available";
+
+        return (
+          <div key={item.id} className="rounded-lg border border-slate-200 p-4">
+            <p className="font-semibold text-slate-900">{availabilityDate}</p>
+            <p className="mt-1 text-sm text-slate-500">{availabilityDetails}</p>
+          </div>
+        );
+      })}
     </div>
   );
 }

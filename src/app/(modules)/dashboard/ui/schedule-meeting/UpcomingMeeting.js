@@ -31,18 +31,28 @@ export default function UpcomingMeeting({ summary = false }) {
 
   return (
     <div className="space-y-3">
-      {upcoming.map(m => (
-        <div key={m.id} className="flex items-center gap-3 rounded-lg border border-slate-200 p-3">
-          <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg bg-violet-50 text-violet-700">
-            <span className="text-[10px] font-bold uppercase">{m.date ? new Date(m.date).toLocaleDateString(undefined, { month: "short" }) : "TBD"}</span>
-            <span className="text-sm font-bold">{m.date ? new Date(m.date).getDate() : "--"}</span>
+      {upcoming.map((meeting) => {
+        const meetingDate = meeting.date ? new Date(meeting.date) : null;
+        const monthLabel = meetingDate
+          ? meetingDate.toLocaleDateString(undefined, { month: "short" })
+          : "TBD";
+        const dayLabel = meetingDate ? meetingDate.getDate() : "--";
+        const meetingTitle = meeting.title || meeting.meetingName || "Meeting";
+        const meetingTime = meeting.time || "Time not set";
+
+        return (
+          <div key={meeting.id} className="flex items-center gap-3 rounded-lg border border-slate-200 p-3">
+            <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg bg-violet-50 text-violet-700">
+              <span className="text-[10px] font-bold uppercase">{monthLabel}</span>
+              <span className="text-sm font-bold">{dayLabel}</span>
+            </div>
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-slate-900">{meetingTitle}</p>
+              <p className="mt-0.5 text-xs text-slate-500">{meetingTime}</p>
+            </div>
           </div>
-          <div className="min-w-0">
-            <p className="truncate font-semibold text-slate-900">{m.title || m.meetingName || "Meeting"}</p>
-            <p className="mt-0.5 text-xs text-slate-500">{m.time || "Time not set"}</p>
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
