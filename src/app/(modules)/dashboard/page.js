@@ -2,11 +2,30 @@
 import React from "react";
 import Link from "next/link";
 import { CalendarDays, Clock3, Plus, Users } from "lucide-react";
+import useAvailability from "./hooks/useAvailability";
+import useMeetings from "./hooks/useMeetings";
+import useUpcoming from "./hooks/useUpcoming";
 import AvailabilityView from "./ui/availability/AvailabilityView";
 import MeetingEventList from "./ui/meeting-list/MeetingEventList";
 import UpcomingMeeting from "./ui/schedule-meeting/UpcomingMeeting";
 
 export default function DashboardPage() {
+  const {
+    availability,
+    loading: availabilityLoading,
+    error: availabilityError,
+  } = useAvailability();
+  const {
+    meetings,
+    loading: meetingsLoading,
+    error: meetingsError,
+  } = useMeetings();
+  const {
+    upcoming,
+    loading: upcomingLoading,
+    error: upcomingError,
+  } = useUpcoming();
+
   return (
     <div className="space-y-7">
       <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -36,7 +55,12 @@ export default function DashboardPage() {
             </div>
             <span className="text-xs font-medium text-slate-400">Availability</span>
           </div>
-          <AvailabilityView summary />
+          <AvailabilityView
+            availability={availability}
+            loading={availabilityLoading}
+            error={availabilityError}
+            summary
+          />
         </article>
 
         <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -46,7 +70,12 @@ export default function DashboardPage() {
             </div>
             <span className="text-xs font-medium text-slate-400">Meetings</span>
           </div>
-          <MeetingEventList summary />
+          <MeetingEventList
+            meetings={meetings}
+            loading={meetingsLoading}
+            error={meetingsError}
+            summary
+          />
         </article>
 
         <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -56,7 +85,12 @@ export default function DashboardPage() {
             </div>
             <span className="text-xs font-medium text-slate-400">Upcoming</span>
           </div>
-          <UpcomingMeeting summary />
+          <UpcomingMeeting
+            upcoming={upcoming}
+            loading={upcomingLoading}
+            error={upcomingError}
+            summary
+          />
         </article>
       </section>
 
@@ -72,7 +106,11 @@ export default function DashboardPage() {
             </Link>
           </div>
           <div className="p-5">
-            <MeetingEventList />
+            <MeetingEventList
+              meetings={meetings}
+              loading={meetingsLoading}
+              error={meetingsError}
+            />
           </div>
         </section>
 
@@ -82,7 +120,11 @@ export default function DashboardPage() {
             <p className="mt-0.5 text-xs text-slate-500">Next scheduled meetings</p>
           </div>
           <div className="p-5">
-            <UpcomingMeeting />
+            <UpcomingMeeting
+              upcoming={upcoming}
+              loading={upcomingLoading}
+              error={upcomingError}
+            />
           </div>
         </section>
       </div>
@@ -93,7 +135,11 @@ export default function DashboardPage() {
           <p className="mt-0.5 text-xs text-slate-500">Times when people can schedule with you</p>
         </div>
         <div className="p-5">
-          <AvailabilityView />
+          <AvailabilityView
+            availability={availability}
+            loading={availabilityLoading}
+            error={availabilityError}
+          />
         </div>
       </section>
     </div>

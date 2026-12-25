@@ -1,10 +1,7 @@
 "use client";
 import React from "react";
-import useMeetings from "../../hooks/useMeetings";
 
-export default function MeetingEventList({ summary = false }) {
-  const { loading, error, meetings } = useMeetings();
-
+export default function MeetingEventList({ meetings, loading, error, summary = false }) {
   if (loading) return <div className="mt-4 text-sm text-slate-400">Loading...</div>;
   if (error) return <div className="mt-4 text-sm text-red-600">Could not load meetings</div>;
 

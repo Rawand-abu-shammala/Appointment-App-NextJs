@@ -1,10 +1,7 @@
 "use client";
 import React from "react";
-import useAvailability from "../../hooks/useAvailability";
 
-export default function AvailabilityView({ summary = false }) {
-  const { loading, error, availability } = useAvailability();
-
+export default function AvailabilityView({ availability, loading, error, summary = false }) {
   if (loading) return <div className="mt-4 text-sm text-slate-400">Loading...</div>;
   if (error) return <div className="mt-4 text-sm text-red-600">Could not load availability</div>;
 
