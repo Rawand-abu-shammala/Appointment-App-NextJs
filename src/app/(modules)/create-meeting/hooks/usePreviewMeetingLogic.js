@@ -2,7 +2,7 @@
 
 import { useMemo } from "react"
 
-export function usePreviewMeetingLogic({ formValue }) {
+export function usePreviewMeetingLogic({ formValue, setSelectedTime }) {
   const timeSlotes = useMemo(() => {
     const interval = formValue?.duration
     if (!interval) return undefined
@@ -25,7 +25,7 @@ export function usePreviewMeetingLogic({ formValue }) {
   }, [formValue?.duration])
 
   const onTimeChange = (time) => {
-    if (timeSlotes?.includes(time)) formValue?.setSelectedTime?.(time)
+    if (timeSlotes?.includes(time)) setSelectedTime?.(time)
   }
 
   return {

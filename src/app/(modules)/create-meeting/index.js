@@ -7,7 +7,10 @@ import { usePreviewMeetingLogic } from "./hooks/usePreviewMeetingLogic"
 
 export default function CreateMeeting() {
   const meeting = useMeetingFormLogic()
-  const preview = usePreviewMeetingLogic({ formValue: meeting.formValue })
+  const preview = usePreviewMeetingLogic({
+    formValue: meeting.formValue,
+    setSelectedTime: meeting.setSelectedTime,
+  })
 
   return (
     <div className="grid md:grid-cols-3 grid-cols-1">
@@ -16,7 +19,7 @@ export default function CreateMeeting() {
       </div>
 
       <div className="col-span-2">
-        <PreviewMeetingUI {...preview} onDateChange={meeting.onDateChange} onTimeChange={meeting.setSelectedTime} />
+        <PreviewMeetingUI {...preview} onDateChange={meeting.onDateChange} />
       </div>
     </div>
   )
