@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useKindeBrowserClient } from "@kinde-oss/kinde-auth-nextjs";
 import { getUpcomingMeetings } from "../services/meetingService";
 
 export default function useUpcoming() {
+  const { user } = useKindeBrowserClient();
   const [upcoming, setUpcoming] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -12,8 +14,15 @@ export default function useUpcoming() {
     async function load() {
       setLoading(true);
       setError("");
+      if (!user?.email) {
+        if (mounted) {
+          setUpcoming([]);
+          setLoading(false);
+        }
+        return;
+      }
       try {
-        const data = await getUpcomingMeetings();
+        const data = await getUpcomingMeetings(user.email);
         if (mounted) setUpcoming(data);
       } catch (err) {
         if (mounted) setError(err.message || "Failed to load upcoming meetings");
@@ -23,7 +32,7 @@ export default function useUpcoming() {
     }
     load();
     return () => { mounted = false; };
-  }, []);
+  }, [user?.email]);
 
   return { upcoming, loading, error };
 }
