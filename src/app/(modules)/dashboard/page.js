@@ -58,7 +58,11 @@ export default function DashboardPage() {
             </div>
             <span className="text-xs font-medium text-slate-400">Availability</span>
           </div>
-          <AvailabilitySummary availability={availability} />
+          <AvailabilitySummary
+            availability={availability}
+            loading={availabilityLoading}
+            error={availabilityError}
+          />
         </article>
 
         <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -68,7 +72,7 @@ export default function DashboardPage() {
             </div>
             <span className="text-xs font-medium text-slate-400">Meetings</span>
           </div>
-          <MeetingSummary meetings={meetings} />
+          <MeetingSummary meetings={meetings} loading={meetingsLoading} error={meetingsError} />
         </article>
 
         <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -78,7 +82,7 @@ export default function DashboardPage() {
             </div>
             <span className="text-xs font-medium text-slate-400">Upcoming</span>
           </div>
-          <UpcomingMeetingSummary upcoming={upcoming} />
+          <UpcomingMeetingSummary upcoming={upcoming} loading={upcomingLoading} error={upcomingError} />
         </article>
       </section>
 
