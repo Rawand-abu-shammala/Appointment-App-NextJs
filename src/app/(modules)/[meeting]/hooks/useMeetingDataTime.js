@@ -1,5 +1,5 @@
 // app/(modules)/[meeting]/hooks/useMeetingDataTime.js
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { getFirestore, doc, setDoc } from "firebase/firestore";
 import { app } from '@/lib/confing/FirebaseConfing';
 import { toast } from 'sonner';
@@ -15,6 +15,8 @@ export function useMeetingDataTime(eventInfo, meetingInfo) {
   const [note, setNote] = useState();
   const [name, setName] = useState();
   const [email, setEmail] = useState();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submissionInProgress = useRef(false);
   const db = getFirestore(app);
 
   const timeSlotes = useMemo(() => {
@@ -45,20 +47,40 @@ export function useMeetingDataTime(eventInfo, meetingInfo) {
   };
 
   const handleScheduledMeeting = async () => {
-    await setDoc(doc(db, "ScheduledMeeting", String(Date.now())), {
-      meetingName: meetingInfo.meetingName,
-      meetingEmail: meetingInfo.email,
-      selectedTime: selectedTime,
-      selectedDate: date,
-      formatedDate: format(date, "PPP"),
-      formatedTime: format(date, "t"),
-      duration: eventInfo.duration,
-      name: name,
-      email: email,
-      note: note,
-    }).then((resp) => {
+    if (submissionInProgress.current) return;
+
+    if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
+      toast.error("Please select a valid date.");
+      return;
+    }
+
+    if (typeof selectedTime !== "string" || !selectedTime.trim() || !timeSlotes.includes(selectedTime)) {
+      toast.error("Please select a valid time slot.");
+      return;
+    }
+
+    submissionInProgress.current = true;
+    setIsSubmitting(true);
+    try {
+      await setDoc(doc(db, "ScheduledMeeting", String(Date.now())), {
+        meetingName: meetingInfo.meetingName,
+        meetingEmail: meetingInfo.email,
+        selectedTime: selectedTime,
+        selectedDate: date,
+        formatedDate: format(date, "PPP"),
+        formatedTime: format(date, "t"),
+        duration: eventInfo.duration,
+        name: name,
+        email: email,
+        note: note,
+      });
       toast("Meeting Scheduled Successfully");
-    });
+    } catch (error) {
+      toast.error("Could not schedule the meeting. Please try again.");
+    } finally {
+      submissionInProgress.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   return {
@@ -71,6 +93,7 @@ export function useMeetingDataTime(eventInfo, meetingInfo) {
     note,
     name,
     email,
+    isSubmitting,
 
     // setters (only those used by UI)
     setSelectedTime,

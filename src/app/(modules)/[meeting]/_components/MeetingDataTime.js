@@ -20,6 +20,7 @@ function MeetingDataTime({ eventInfo, meetingInfo }) {
     note,
     name,
     email,
+    isSubmitting,
     setSelectedTime,
     setStep,
     setName,
@@ -125,7 +126,7 @@ function MeetingDataTime({ eventInfo, meetingInfo }) {
             Next
           </Button>
         ) : (
-          <Button onClick={handleScheduledMeeting} disabled={! name || !email || !note } className="float-right px-10 mr-3 hover:bg-[#047772] transition-all text-white cursor-pointer">
+          <Button onClick={handleScheduledMeeting} disabled={! name || !email || !note || isSubmitting } className="float-right px-10 mr-3 hover:bg-[#047772] transition-all text-white cursor-pointer">
             Schedule
           </Button>
         )}
