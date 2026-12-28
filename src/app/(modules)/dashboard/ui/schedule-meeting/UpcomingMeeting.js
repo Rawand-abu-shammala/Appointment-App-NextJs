@@ -1,27 +1,14 @@
 "use client";
 import React from "react";
 
-export default function UpcomingMeeting({ upcoming, loading, error, summary = false }) {
+export default function UpcomingMeeting({ upcoming, loading, error }) {
   if (loading) return <div className="mt-4 text-sm text-slate-400">Loading...</div>;
   if (error) return <div className="mt-4 text-sm text-red-600">Could not load upcoming meetings</div>;
 
   if (!upcoming || upcoming.length === 0) {
     return (
-      <div className={summary ? "mt-3" : "rounded-lg border border-dashed border-slate-200 py-8 text-center"}>
-        {summary ? (
-          <p className="text-2xl font-bold text-slate-950">0</p>
-        ) : (
-          <p className="text-sm text-slate-500">No upcoming meetings.</p>
-        )}
-      </div>
-    );
-  }
-
-  if (summary) {
-    return (
-      <div className="mt-3">
-        <p className="text-2xl font-bold text-slate-950">{upcoming.length}</p>
-        <p className="text-xs text-slate-500">upcoming meetings</p>
+      <div className="rounded-lg border border-dashed border-slate-200 py-8 text-center">
+        <p className="text-sm text-slate-500">No upcoming meetings.</p>
       </div>
     );
   }

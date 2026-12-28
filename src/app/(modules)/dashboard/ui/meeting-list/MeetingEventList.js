@@ -1,27 +1,14 @@
 "use client";
 import React from "react";
 
-export default function MeetingEventList({ meetings, loading, error, summary = false }) {
+export default function MeetingEventList({ meetings, loading, error }) {
   if (loading) return <div className="mt-4 text-sm text-slate-400">Loading...</div>;
   if (error) return <div className="mt-4 text-sm text-red-600">Could not load meetings</div>;
 
   if (!meetings || meetings.length === 0) {
     return (
-      <div className={summary ? "mt-3" : "rounded-lg border border-dashed border-slate-200 py-8 text-center"}>
-        {summary ? (
-          <p className="text-2xl font-bold text-slate-950">0</p>
-        ) : (
-          <p className="text-sm text-slate-500">No meetings found.</p>
-        )}
-      </div>
-    );
-  }
-
-  if (summary) {
-    return (
-      <div className="mt-3">
-        <p className="text-2xl font-bold text-slate-950">{meetings.length}</p>
-        <p className="text-xs text-slate-500">total meetings</p>
+      <div className="rounded-lg border border-dashed border-slate-200 py-8 text-center">
+        <p className="text-sm text-slate-500">No meetings found.</p>
       </div>
     );
   }

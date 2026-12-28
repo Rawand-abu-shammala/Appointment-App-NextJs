@@ -8,6 +8,9 @@ import useUpcoming from "./hooks/useUpcoming";
 import AvailabilityView from "./ui/availability/AvailabilityView";
 import MeetingEventList from "./ui/meeting-list/MeetingEventList";
 import UpcomingMeeting from "./ui/schedule-meeting/UpcomingMeeting";
+import AvailabilitySummary from "./ui/availability/AvailabilitySummary";
+import MeetingSummary from "./ui/meeting-list/MeetingSummary";
+import UpcomingMeetingSummary from "./ui/schedule-meeting/UpcomingMeetingSummary";
 
 export default function DashboardPage() {
   const {
@@ -55,12 +58,7 @@ export default function DashboardPage() {
             </div>
             <span className="text-xs font-medium text-slate-400">Availability</span>
           </div>
-          <AvailabilityView
-            availability={availability}
-            loading={availabilityLoading}
-            error={availabilityError}
-            summary
-          />
+          <AvailabilitySummary availability={availability} />
         </article>
 
         <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -70,12 +68,7 @@ export default function DashboardPage() {
             </div>
             <span className="text-xs font-medium text-slate-400">Meetings</span>
           </div>
-          <MeetingEventList
-            meetings={meetings}
-            loading={meetingsLoading}
-            error={meetingsError}
-            summary
-          />
+          <MeetingSummary meetings={meetings} />
         </article>
 
         <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -85,12 +78,7 @@ export default function DashboardPage() {
             </div>
             <span className="text-xs font-medium text-slate-400">Upcoming</span>
           </div>
-          <UpcomingMeeting
-            upcoming={upcoming}
-            loading={upcomingLoading}
-            error={upcomingError}
-            summary
-          />
+          <UpcomingMeetingSummary upcoming={upcoming} />
         </article>
       </section>
 
