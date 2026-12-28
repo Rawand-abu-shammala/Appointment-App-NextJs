@@ -68,7 +68,7 @@ export function useMeetingDataTime(eventInfo, meetingInfo) {
         selectedTime: selectedTime,
         selectedDate: date,
         formatedDate: format(date, "PPP"),
-        formatedTime: format(date, "t"),
+        formatedTime: selectedTime,
         duration: eventInfo.duration,
         name: name,
         email: email,
