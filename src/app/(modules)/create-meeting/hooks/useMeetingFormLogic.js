@@ -61,12 +61,31 @@ export function useMeetingFormLogic() {
       const meetingRef = doc(db, "Meeting", user.email)
       const meetingSnapshot = await getDoc(meetingRef)
       const meetingConfig = meetingSnapshot.exists() ? meetingSnapshot.data() : undefined
+      const hasSignedInEmail = Boolean(user.email)
+      const meetingDocumentExists = meetingSnapshot.exists()
+      const storedEmailMatches = meetingConfig?.email === user.email
+      const meetingNamePresent = Boolean(
+        typeof meetingConfig?.meetingName === "string" && meetingConfig.meetingName.trim()
+      )
+      console.info("Meeting setup validation", {
+        hasSignedInEmail,
+        meetingDocumentExists,
+        storedEmailMatches,
+        meetingNamePresent,
+      })
+
       if (
         !meetingConfig ||
-        meetingConfig.email !== user.email ||
-        !meetingConfig.meetingName
+        !storedEmailMatches ||
+        !meetingNamePresent
       ) {
-        toast.error("Complete your meeting setup before creating a booking link.")
+        if (!meetingDocumentExists) {
+          toast.error("Your meeting setup was not found. Complete meeting setup before creating a booking link.")
+        } else if (!storedEmailMatches) {
+          toast.error("Your meeting setup does not match your signed-in account. Please complete meeting setup again.")
+        } else {
+          toast.error("Your meeting setup is missing a meeting name. Please complete meeting setup again.")
+        }
         return
       }
 
