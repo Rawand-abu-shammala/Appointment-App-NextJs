@@ -48,14 +48,10 @@ function SharedEventMeeting({ params }) {
           }
 
           if (cancelled) return;
-          const hasAvailableDay = meeting?.daysAvailable &&
-            typeof meeting.daysAvailable === 'object' &&
-            Object.values(meeting.daysAvailable).some(Boolean);
           if (
             !meeting ||
             typeof meeting.meetingName !== 'string' || !meeting.meetingName.trim() ||
             typeof meeting.email !== 'string' || !meeting.email.trim() ||
-            !hasAvailableDay ||
             !Number.isFinite(event.duration) || event.duration <= 0
           ) {
             setLoadState({ status: 'invalid', eventId, meetingName });

@@ -38,12 +38,7 @@ export function useMeetingDataTime(eventInfo, meetingInfo) {
 
   const handleDate = (d) => {
     setDate(d);
-    const dateFormat = format(d, "EEEE").toLowerCase();
-    if (meetingInfo?.daysAvailable?.[dateFormat]) {
-      setEnabletimeSlotes(true);
-    } else {
-      setEnabletimeSlotes(false);
-    }
+    setEnabletimeSlotes(true);
   };
 
   const handleScheduledMeeting = async () => {
