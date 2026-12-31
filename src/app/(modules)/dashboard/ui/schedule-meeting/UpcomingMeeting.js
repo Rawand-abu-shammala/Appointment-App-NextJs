@@ -18,7 +18,7 @@ export default function UpcomingMeeting({ upcoming, loading, error }) {
       {upcoming.map((meeting) => {
         const meetingDate = meeting.date ? new Date(meeting.date) : null;
         const monthLabel = meetingDate
-          ? meetingDate.toLocaleDateString(undefined, { month: "short" })
+          ? new Intl.DateTimeFormat("en-GB", { month: "short" }).format(meetingDate)
           : "TBD";
         const dayLabel = meetingDate ? meetingDate.getDate() : "--";
         const meetingTitle = meeting.title || meeting.meetingName || "Meeting";

@@ -24,7 +24,7 @@ export async function getMeetings(userEmail) {
         id: document.id,
         ...event,
         time,
-        date: date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString() : "Date not set",
+        date: date && !Number.isNaN(date.getTime()) ? new Intl.DateTimeFormat("en-GB").format(date) : "Date not set",
         _sortDate: date && !Number.isNaN(date.getTime()) ? date.getTime() : 0,
       };
     })
