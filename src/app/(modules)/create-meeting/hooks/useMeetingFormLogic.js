@@ -29,7 +29,6 @@ export function useMeetingFormLogic() {
 
   const onDateChange = (selectedDate) => {
     setDate(selectedDate)
-    setSelectedTime(undefined)
   }
 
   const onDurationChange = (nextDuration) => {
