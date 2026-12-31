@@ -6,8 +6,7 @@ import { db } from '@/lib/confing/FirebaseConfing';
 
 
 function SharedEventMeeting({ params }) {
-    const [meetingInfo, setMeetingInfo] = useState();
-    const [eventInfo, setEventInfo] = useState();
+    const [loadState, setLoadState] = useState({ status: 'loading' });
     const { meeting: meetingName, eventId } = use(params);
 
     useEffect(() => {
@@ -17,7 +16,11 @@ function SharedEventMeeting({ params }) {
       async function loadMeetingAndEventDetails() {
         try {
           const eventSnapshot = await getDoc(doc(db, "Event", eventId));
-          const event = eventSnapshot.exists() ? eventSnapshot.data() : undefined;
+          if (!eventSnapshot.exists()) {
+            if (!cancelled) setLoadState({ status: 'unavailable', eventId, meetingName });
+            return;
+          }
+          const event = eventSnapshot.data();
           let meeting;
 
           if (event?.mettingId) {
@@ -45,10 +48,25 @@ function SharedEventMeeting({ params }) {
           }
 
           if (cancelled) return;
-          setMeetingInfo(meeting);
-          setEventInfo(event);
+          const hasAvailableDay = meeting?.daysAvailable &&
+            typeof meeting.daysAvailable === 'object' &&
+            Object.values(meeting.daysAvailable).some(Boolean);
+          if (
+            !meeting ||
+            typeof meeting.meetingName !== 'string' || !meeting.meetingName.trim() ||
+            typeof meeting.email !== 'string' || !meeting.email.trim() ||
+            !hasAvailableDay ||
+            !Number.isFinite(event.duration) || event.duration <= 0
+          ) {
+            setLoadState({ status: 'invalid', eventId, meetingName });
+            return;
+          }
+          setLoadState({ status: 'success', eventId, meetingName, eventInfo: event, meetingInfo: meeting });
         } catch (error) {
-          if (!cancelled) console.error("Failed to load meeting details:", error);
+          if (!cancelled) {
+            console.error("Failed to load meeting details:", error);
+            setLoadState({ status: 'error', eventId, meetingName });
+          }
         }
       }
 
@@ -59,12 +77,20 @@ function SharedEventMeeting({ params }) {
     }, [eventId, meetingName]);
 
   
-  return (
-    <div>
-
-      <MeetingDataTime eventInfo={eventInfo} meetingInfo={meetingInfo}/>
-    </div>
-  )
+    const stateMatchesRoute = loadState.eventId === eventId && loadState.meetingName === meetingName;
+    if (!stateMatchesRoute || loadState.status === 'loading') {
+      return <div className="mx-5 mt-20 rounded-lg border p-7 text-center text-gray-600 md:mx-26 lg:mx-55" role="status">Loading booking details...</div>;
+    }
+    if (loadState.status === 'unavailable') {
+      return <div className="mx-5 mt-20 rounded-lg border p-7 text-center text-gray-600 md:mx-26 lg:mx-55">This booking link is unavailable or invalid.</div>;
+    }
+    if (loadState.status === 'invalid') {
+      return <div className="mx-5 mt-20 rounded-lg border p-7 text-center text-gray-600 md:mx-26 lg:mx-55">This meeting is not available for booking right now.</div>;
+    }
+    if (loadState.status === 'error') {
+      return <div className="mx-5 mt-20 rounded-lg border p-7 text-center text-gray-600 md:mx-26 lg:mx-55" role="alert">We couldn’t load this booking page. Please try again later.</div>;
+    }
+    return <MeetingDataTime eventInfo={loadState.eventInfo} meetingInfo={loadState.meetingInfo}/>;
 }
 
 export default SharedEventMeeting
