@@ -15,9 +15,15 @@ export async function getMeetings(userEmail) {
         : event.date
           ? new Date(event.date)
           : null;
+      const time = typeof event.time === "string" && event.time.trim()
+        ? event.time
+        : typeof event.selectedTime === "string" && event.selectedTime.trim()
+          ? event.selectedTime
+          : "";
       return {
         id: document.id,
         ...event,
+        time,
         date: date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString() : "Date not set",
         _sortDate: date && !Number.isNaN(date.getTime()) ? date.getTime() : 0,
       };
