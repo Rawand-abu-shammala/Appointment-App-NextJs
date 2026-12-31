@@ -39,7 +39,15 @@ export default function PreviewMeetingUI({ formValue, timeSlotes, onDateChange, 
 
         <div className="flex-1 flex gap-6 min-w-0">
           <div className="w-[360px] max-w-[40%] min-w-[260px] border rounded-md p-3 overflow-auto">
-            <CalendarComponent mode="single" numberOfMonths={1} selected={formValue?.date} onSelect={onDateChange} />
+            <CalendarComponent
+              mode="single"
+              numberOfMonths={1}
+              captionLayout="dropdown"
+              startMonth={new Date(1900, 0)}
+              endMonth={new Date(2100, 11)}
+              selected={formValue?.date}
+              onSelect={onDateChange}
+            />
           </div>
 
           <div className="flex-1 border rounded-md p-4 h-[420px] overflow-auto">
